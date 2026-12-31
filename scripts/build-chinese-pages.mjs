@@ -91,6 +91,7 @@ for(const[source,target,title,description]of pages){
  if(source!=='privacy.html')body=body.replace('href="zh.html" lang="ko"','href="index.html" lang="ko"');
  body=body.replaceAll('tel:025645455','tel:+8225645455').replaceAll('tel:01024975455','tel:+821024975455').replaceAll('>02-564-5455<','>+82 2-564-5455<').replaceAll('>010-2497-5455<','>+82 10-2497-5455<');
  if(source==='en.html')body=body.replace('310,000韩元起','310,000韩元起 / 两人合计');
+ body=body.replace(/(<a\b[^>]*data-direct-booking[^>]*href=")https:\/\/aire-spa-reservation\.aire-spa-reservation\.workers\.dev\/book\?lang=en(")/g,'$1https://aire-spa-reservation.aire-spa-reservation.workers.dev/book?lang=zh$2');
  body=body.replace(/\sdata-i18n="[^"]*"/g,'');
  body=body.replace('<header class="site-header">','<header class="site-header has-chinese">');
  if(!head.includes('rel="canonical"'))head=head.replace('</head>',`<link rel="canonical" href="${origin+target}">\n</head>`);

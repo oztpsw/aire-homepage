@@ -11,3 +11,7 @@
 .direct-contact-note{margin:14px 0 2px;font-size:15px;line-height:1.8;color:#535650;text-wrap:pretty}
 @media(max-width:720px){.booking-option{padding:16px;min-height:88px}.booking-copy strong{font-size:16px}.direct-contact-note{font-size:14px}}
 .direct-contact-note .contact-phrase{display:inline-block;white-space:nowrap}
+
+.booking-option.primary{background:#102a24;border-color:#102a24;color:#f2ece0}
+.booking-option.primary .booking-copy small{color:rgba(242,236,224,.85)}
+.booking-option.primary:hover{background:#244238;border-color:#244238}
