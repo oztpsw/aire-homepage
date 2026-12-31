@@ -19,3 +19,8 @@ body .localized-scroll:has(.program-tabs-band){scroll-padding-top:var(--menu-anc
   .program-tabs-band .tabs a{min-width:0;min-height:64px;padding:12px 4px;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center;font-size:12px;line-height:1.45;letter-spacing:.025em;overflow-wrap:normal}
   .program-tabs-band .tabs a::after{bottom:7px}
 }
+
+@media(max-width:720px){
+  .facial-groups[data-menu-year="2027"] .course-summary{text-wrap:balance}
+  .facial-groups[data-menu-year="2027"] .course-summary .care-step{white-space:nowrap}
+}

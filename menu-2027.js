@@ -26,7 +26,10 @@
       const [name,minutes,k] = row;
       const price = (i === 1 ? 'KRW ' : '') + k + ',000' + ['원','','ウォン','韩元'][i];
       const oil = name.endsWith('Sereno') ? ['바디케어 시 프리미엄 오일 사용','Premium oil for body care','ボディケアにプレミアムオイルを使用','身体护理使用高端精油'][i] : '';
-      return `<article class="course"><h4>${name.toUpperCase()}</h4><p class="course-summary">${row[i+3]}</p><p class="course-price"><span>${minutes}${unit}</span><strong>${price}</strong></p><p class="desc">${oil}</p></article>`;
+      const summary = row[i+3].split(' / ').map((part, index, parts) =>
+        `<span class="care-step">${part}${index < parts.length - 1 ? ' /' : ''}</span>`
+      ).join(' ');
+      return `<article class="course"><h4>${name.toUpperCase()}</h4><p class="course-summary">${summary}</p><p class="course-price"><span>${minutes}${unit}</span><strong>${price}</strong></p><p class="desc">${oil}</p></article>`;
     };
     groups.innerHTML = [rows.slice(0,2), rows.slice(2,8), rows.slice(8)].map((list,n) =>
       `<article class="subcard face-body-group"><h3 class="group-title">${n===2?'AIRE SANCTUARY':titles[n]}</h3><div class="face-body-courses">${list.map(course).join('')}</div></article>`
